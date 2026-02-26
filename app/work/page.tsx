@@ -64,7 +64,7 @@ export default function PortfolioPage() {
                          transition={{ duration: 0.8, delay: 0.2 }}
                          className="max-w-2xl text-lg md:text-xl text-text-body leading-relaxed"
                     >
-                         Hand-picked projects showcasing design excellence, performance, and scalable solutions for real businesses.
+                         Hand-picked projects showcasing design excellence, performance, and scalable solutions for Real Businesses
                     </motion.p>
 
                     {/* Key Expertise / Stats */}

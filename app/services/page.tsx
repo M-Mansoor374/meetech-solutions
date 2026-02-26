@@ -45,7 +45,7 @@ export default function ServicesPage() {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="max-w-2xl text-lg md:text-xl text-text-body leading-relaxed"
           >
-            Stop missing orders. Respond instantly. Scale without hiring. Simple automation. Real results.
+            Stop missing orders. Respond instantly. Scale without hiring. Simple automation. real results
           </motion.p>
         </motion.div>
 
@@ -72,13 +72,13 @@ export default function ServicesPage() {
 
       </section>
 
-      
-      
+
+
       {/* Infinite Scroll Indicator */}
       <motion.div
         animate={{ y: [0, 8, 0] }}
         transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4 opacity-40"
+        className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4 opacity-40"
       >
         <span className="text-[9px] font-black tracking-[0.4em] uppercase text-text-muted">
           Explore

@@ -82,10 +82,10 @@ export default function App() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-5xl md:text-7xl lg:text-8xl font-black tracking-tighter leading-[0.92] mb-10 text-text-primary"
+            className="text-5xl md:text-7xl lg:text-6xl font-black tracking-tighter leading-[0.92] mb-10 text-text-primary"
           >
             Your WhatsApp Just Became <br />
-            <span className="text-accent bg-clip-text">
+            <span className="text-accent bg-clip-text text-5xl md:text-7xl lg:text-8xl">
               Your Best Salesperson
             </span>
           </motion.h1>
@@ -170,7 +170,11 @@ export default function App() {
       <section aria-labelledby="solution-heading" className="relative z-10 mx-auto max-w-7xl border-t border-border-default px-4 py-20 md:px-8 md:py-28">
         <div className="max-w-xl space-y-6 mb-12">
           <h2 id="solution-heading" className="text-5xl md:text-6xl font-black text-text-primary uppercase tracking-tighter leading-none">
-            Automate It. One Click. Done.
+            Automate It
+            <h1>One Click</h1>
+            <h1 className="text-5xl md:text-6xl font-black text-accent uppercase tracking-tighter leading-none">Done</h1>
+             
+
           </h2>
           <p className="text-lg text-text-body md:text-xl leading-relaxed">
             Your chatbot handles 80% of conversations. Customers get instant answers. Your team spends time on what matters.

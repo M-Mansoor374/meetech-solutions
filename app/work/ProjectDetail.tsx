@@ -134,9 +134,7 @@ const ProjectDetail = ({ project, category, close }: { project: any; category: s
                                    </div>
                               </div>
 
-                              {/* <button className="flex items-center justify-center gap-4 py-5 px-8 bg-accent text-text-inverse font-black uppercase tracking-[0.2em] rounded-2xl hover:bg-accent-hover transition-all group">
-                                   Explore Live Case <ArrowRight size={20} className="group-hover:translate-x-2 transition-transform" />
-                              </button> */}
+                            
                          </div>
                     </div>
                </motion.div>

@@ -562,7 +562,7 @@ export default function AboutPage() {
         >
           <div className="text-center mb-16">
             <h2 id="testimonials-heading" className="text-3xl md:text-4xl font-black text-text-primary uppercase mb-6">
-              Real Businesses. Real Results. Real Numbers.
+              Real Businesses real results Real Numbers.
             </h2>
             <p className="text-lg text-text-body max-w-2xl mx-auto">
               Straight from UAE business owners. No hype.

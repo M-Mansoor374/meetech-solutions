@@ -171,8 +171,8 @@ export default function FeaturedInsights() {
             </div>
 
             <h2 className="text-4xl sm:text-4xl md:text-5xl lg:text-5xl font-black text-text-primary uppercase tracking-tighter leading-none">
-              Real Businesses.<br />
-              <span className="text-accent">Real Results.</span>
+              Real Businesses<br />
+              <span className="text-accent">real results</span>
 
             </h2>
 

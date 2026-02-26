@@ -34,7 +34,6 @@ yarn-error.log*
 .pnpm-debug.log*
 
 # env files (can opt-in for committing if needed)
-.env*
 
 # vercel
 .vercel
@@ -51,7 +50,6 @@ sanity-studio/.sanity
 sanity-studio/dist
 
 # IDE
-.vscode/
 .idea/
 *.swp
 *.swo
@@ -60,3 +58,4 @@ sanity-studio/dist
 # Misc
 *.tmp
 .cache/
+config.bat

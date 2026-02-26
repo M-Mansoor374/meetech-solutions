@@ -97,7 +97,7 @@ const WhyMeetechh = () => {
 
                                    <h1 className="text-5xl md:text-7xl font-black uppercase leading-[0.95] tracking-tighter text-[var(--text-primary)]">
                                         Technical <br /> Authority
-                                        <span className="text-[var(--accent-primary)]">.</span>
+
                                    </h1>
 
                                    <div className="space-y-6">

@@ -65,17 +65,17 @@ const WHY_MEETECH = [
           icon: <BarChart3 className="w-5 h-5" />,
           stat: "Flexible",
           image:
-               "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=800",
+               "https://i.pinimg.com/1200x/ef/55/c8/ef55c88e9fcdc35ade4e2f004f90f0c1.jpg",
           tag: "Freedom",
      },
      {
           title: "Proven Results",
           description:
-               "200+ customers. 95%+ retention. Real businesses. Real success stories.",
+               "200+ customers. 95%+ retention. Real Businesses Real success stories.",
           icon: <Zap className="w-5 h-5" />,
           stat: "95%+ Retention",
           image:
-               "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=800",
+               "https://i.pinimg.com/736x/42/bf/8c/42bf8cff8bd3f2bc5e4d7327a5776d04.jpg",
           tag: "Proof",
      },
 ];
@@ -116,12 +116,12 @@ const WhyMeetechh = () => {
 
                                    <h1 className="text-5xl md:text-7xl font-black uppercase leading-[0.95] tracking-tighter text-[var(--text-primary)]">
                                         Why Choose <br /> Meetech
-                                        <span className="text-[var(--accent-primary)]">.</span>
+
                                    </h1>
 
                                    <div className="space-y-6">
                                         <p className="text-xl leading-relaxed max-w-md text-[var(--text-muted)]">
-                                             Enterprise quality at startup pricing. Local support. No long contracts. Real results.
+                                             Enterprise quality at startup pricing. Local support. No long contracts. real results
                                         </p>
 
                                         <div className="grid grid-cols-2 gap-4 pt-8">

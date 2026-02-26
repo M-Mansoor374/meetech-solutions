@@ -14,7 +14,7 @@ type ServiceDetail = {
   bullets: string[];
 };
 
-const MVP_SERVICES: ServiceDetail[] = [
+const CUSTOMER_DATA: ServiceDetail[] = [
   {
     id: "validation",
     title: "Idea Validation & Planning",
@@ -192,7 +192,7 @@ export default function StartupMVPsPage() {
   const ease = [0.25, 0.46, 0.45, 0.94] as const;
   const duration = 0.5;
   const [selectedServiceId, setSelectedServiceId] = useState<string>("validation");
-  const selected = MVP_SERVICES.find((s) => s.id === selectedServiceId) ?? MVP_SERVICES[0];
+  const selected = CUSTOMER_DATA.find((s) => s.id === selectedServiceId) ??CUSTOMER_DATA[0];
   const { scrollY } = useScroll();
   const opacity = useTransform(scrollY, [0, 400], [1, 0]);
   const scale = useTransform(scrollY, [0, 400], [1, 0.98]);
@@ -276,104 +276,103 @@ export default function StartupMVPsPage() {
       {/* Content Sections */}
       <div className="relative z-10 mx-auto max-w-5xl px-4 md:px-8">
     <div className="mx-auto max-w-5xl">
-
-      <motion.section
-        aria-labelledby="why-heading"
-        className="border-t border-border-default py-12 md:py-16"
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: "-40px" }}
-        variants={reduce ? {} : { hidden: {}, visible: { transition: { staggerChildren: 0.04, delayChildren: 0.06 } } }}
-      >
-        <h2 id="why-heading" className="text-xl font-bold tracking-tight text-text-primary md:text-2xl">
-          Why Choose Us for Your Startup MVP?
-        </h2>
-        <motion.p
-          className="mt-4 max-w-3xl text-[0.9375rem] leading-relaxed text-text-body md:text-base"
-          variants={reduce ? {} : { hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0 } }}
-          transition={{ duration, ease }}
-        >
-          We specialize in helping startups launch quickly with MVPs that validate ideas and attract early users. Our lean approach focuses on core features while building a foundation that scales.
-        </motion.p>
-
-        <div className="mt-10 grid gap-6 lg:grid-cols-[minmax(0,320px)_1fr] lg:gap-10">
-          <nav
-            aria-label="Service categories"
-            className="grid grid-cols-2 gap-3 sm:grid-cols-2 md:gap-4 lg:grid-cols-1 lg:grid-rows-6"
-          >
-            {MVP_SERVICES.map((s) => {
-              const isActive = selectedServiceId === s.id;
-              return (
-                <motion.button
-                  key={s.id}
-                  type="button"
-                  onClick={() => setSelectedServiceId(s.id)}
-                  whileHover={reduce ? undefined : { scale: 1.02 }}
-                  whileTap={reduce ? undefined : { scale: 0.98 }}
-                  className={`flex items-center justify-center rounded-xl border-2 px-4 py-3.5 text-left text-sm font-semibold transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-bg-page md:py-4 md:text-base ${
-                    isActive
-                      ? "border-accent bg-accent text-text-inverse shadow-lg"
-                      : "border-border-default bg-bg-card text-text-primary hover:border-accent/40 hover:bg-bg-subtle hover:shadow-md"
-                  }`}
+{/* Why Choice */}
+       <motion.section
+                aria-labelledby="why-heading"
+                className="border-t border-border-default py-12 md:py-16"
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, margin: "-40px" }}
+                variants={reduce ? {} : { hidden: {}, visible: { transition: { staggerChildren: 0.04, delayChildren: 0.06 } } }}
+              >
+                <h2 id="why-heading" className="text-xl font-bold tracking-tight text-text-primary md:text-2xl">
+                  Why Choose Us for Customer Data?
+                </h2>
+                <motion.p
+                  className="mt-4 max-w-3xl text-[0.9375rem] leading-relaxed text-text-body md:text-base"
+                  variants={reduce ? {} : { hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0 } }}
+                  transition={{ duration, ease }}
                 >
-                  {s.title}
-                </motion.button>
-              );
-            })}
-          </nav>
-
-          <motion.div
-            layout
-            className="relative overflow-hidden rounded-2xl border-2 border-border-default border-l-4 border-t-4 border-l-accent border-t-accent bg-bg-card"
-          >
-            <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-accent/5 to-accent-secondary/5" aria-hidden />
-            <div className="relative p-6 md:p-8">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={selectedServiceId}
-                  initial={reduce ? undefined : { opacity: 0, x: 16 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={reduce ? { opacity: 0 } : { opacity: 0, x: -12 }}
-                  transition={{ duration: 0.3, ease }}
-                  className="space-y-6"
-                >
-                  <h3 className="text-xl font-bold tracking-tight text-text-primary md:text-2xl">
-                    {selected.title}
-                  </h3>
-                  <p className="text-[0.9375rem] leading-relaxed text-text-body md:text-base">
-                    {selected.boldPhrase ? (
-                      <>
-                        {selected.description.split(selected.boldPhrase)[0]}
-                        <strong className="font-semibold text-text-primary">{selected.boldPhrase}</strong>
-                        {selected.description.split(selected.boldPhrase)[1]}
-                      </>
-                    ) : (
-                      selected.description
-                    )}
-                  </p>
-                  <ul className="space-y-3" role="list">
-                    {selected.bullets.map((item, i) => (
-                      <motion.li
-                        key={item}
-                        initial={reduce ? undefined : { opacity: 0, x: -8 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 0.25, delay: i * 0.04, ease }}
-                        className="flex items-center gap-3 rounded-lg border border-border-default bg-bg-surface px-4 py-3"
-                      >
-                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-accent text-text-inverse">
-                          <CheckIcon />
-                        </span>
-                        <span className="text-[0.9375rem] font-medium text-text-body md:text-base">{item}</span>
-                      </motion.li>
-                    ))}
-                  </ul>
-                </motion.div>
-              </AnimatePresence>
-            </div>
-          </motion.div>
-        </div>
-      </motion.section>
-
+We transform customer data into actionable insights that drive smarter decisions and stronger relationships. Our data solutions help businesses understand behavior, optimize performance, and deliver personalized experiences at scale.                
+</motion.p>
+      
+                <div className="mt-10 grid gap-6 lg:grid-cols-[minmax(0,320px)_1fr] lg:gap-10">
+                  <nav
+                    aria-label="Service categories"
+                    className="grid grid-cols-2 gap-3 sm:grid-cols-2 md:gap-4 lg:grid-cols-1 lg:grid-rows-6"
+                  >
+                    {CUSTOMER_DATA.map((s) => {
+                      const isActive = selectedServiceId === s.id;
+                      return (
+                        <motion.button
+                          key={s.id}
+                          type="button"
+                          onClick={() => setSelectedServiceId(s.id)}
+                          whileHover={reduce ? undefined : { scale: 1.02 }}
+                          whileTap={reduce ? undefined : { scale: 0.98 }}
+                          className={`flex items-center justify-center rounded-xl border-2 px-4 py-3.5 text-left text-sm font-semibold transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-bg-page md:py-4 md:text-base ${isActive
+                            ? "border-accent bg-accent text-text-inverse shadow-lg"
+                            : "border-border-default bg-bg-card text-text-primary hover:border-accent/40 hover:bg-bg-subtle hover:shadow-md"
+                            }`}
+                        >
+                          {s.title}
+                        </motion.button>
+                      );
+                    })}
+                  </nav>
+      
+                  <motion.div
+                    layout
+                    className="relative overflow-hidden rounded-2xl border-2 border-border-default border-l-4 border-t-4 border-l-accent border-t-accent bg-bg-card"
+                  >
+                    <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-accent/5 to-accent-secondary/5" aria-hidden />
+                    <div className="relative p-6 md:p-8">
+                      <AnimatePresence mode="wait">
+                        <motion.div
+                          key={selectedServiceId}
+                          initial={reduce ? undefined : { opacity: 0, x: 16 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          exit={reduce ? { opacity: 0 } : { opacity: 0, x: -12 }}
+                          transition={{ duration: 0.3, ease }}
+                          className="space-y-6"
+                        >
+                          <h3 className="text-xl font-bold tracking-tight text-text-primary md:text-2xl">
+                            {selected.title}
+                          </h3>
+                          <p className="text-[0.9375rem] leading-relaxed text-text-body md:text-base">
+                            {selected.boldPhrase ? (
+                              <>
+                                {selected.description.split(selected.boldPhrase)[0]}
+                                <strong className="font-semibold text-text-primary">{selected.boldPhrase}</strong>
+                                {selected.description.split(selected.boldPhrase)[1]}
+                              </>
+                            ) : (
+                              selected.description
+                            )}
+                          </p>
+                          <ul className="space-y-3" role="list">
+                        {selected.bullets.map((item: string, i: number) => (
+                              <motion.li
+                                key={item}
+                                initial={reduce ? undefined : { opacity: 0, x: -8 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                transition={{ duration: 0.25, delay: i * 0.04, ease }}
+                                className="flex items-center gap-3 rounded-lg border border-border-default bg-bg-surface px-4 py-3"
+                              >
+                                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-accent text-text-inverse">
+                                  <CheckIcon />
+                                </span>
+                                <span className="text-[0.9375rem] font-medium text-text-body md:text-base">{item}</span>
+                              </motion.li>
+                            ))}
+                          </ul>
+                        </motion.div>
+                      </AnimatePresence>
+                    </div>
+                  </motion.div>
+                </div>
+              </motion.section>
+      
       <motion.section
         aria-labelledby="serve-heading"
         className="border-t border-border-default py-14 md:py-20"
